@@ -1,0 +1,81 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  passwordHash String
+  name         String?
+  username     String?
+  googleId     String?  @unique
+  avatarUrl    String?
+  authProvider String   @default("LOCAL")
+  role         String   @default("PUBLISHER")
+  referralCode String   @unique
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  profile      Profile?
+  wallet       Wallet?
+  bankAccounts BankAccount[]
+
+  @@map("users")
+}
+
+model Profile {
+  id              String   @id @default(cuid())
+  userId          String   @unique
+  fullName        String?
+  displayName     String?
+  avatarUrl       String?
+  phone           String?
+  dob             DateTime?
+  gender          String   @default("PRIVATE")
+  bio             String?
+  address         String?
+  referralCode    String   @unique
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("profiles")
+}
+
+model Wallet {
+  id              String   @id @default(cuid())
+  userId          String   @unique
+  currentBalance  Int      @default(0)
+  totalReceived   Int      @default(0)
+  totalWithdrawn  Int      @default(0)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("wallets")
+}
+
+model BankAccount {
+  id            String   @id @default(cuid())
+  userId        String
+  bankCode      String
+  bankBin       String?
+  bankName      String
+  bankShortName String?
+  accountNumber String
+  accountName   String
+  isDefault     Boolean  @default(false)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("bank_accounts")
+}
