@@ -8,9 +8,11 @@ import shopeeRoutes from "../modules/shopee/shopee.routes.js";
 import userRoutes from "../modules/users/users.routes.js";
 import walletRoutes from "../modules/wallet/wallet.routes.js";
 import healthRoutes from "./health.routes.js";
+import csrfRoutes from "./csrf.routes.js";
 
 const router = Router();
 
+router.use("/csrf-token", csrfRoutes);
 router.use("/health", healthRoutes);
 router.use("/auth", authRoutes);
 router.use("/users", userRoutes);

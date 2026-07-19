@@ -40,6 +40,14 @@ export async function updateProfile(userId, payload, avatarFile) {
     select: {
       id: true,
       email: true,
+      name: true,
+      username: true,
+      avatarUrl: true,
+      authProvider: true,
+      role: true,
+      referralCode: true,
+      createdAt: true,
+      updatedAt: true,
       profile: true
     }
   });
@@ -48,18 +56,42 @@ export async function updateProfile(userId, payload, avatarFile) {
     throw new ApiError(404, "User not found");
   }
 
-  const profile = await prisma.profile.upsert({
-    where: { userId },
-    update: profileData,
-    create: {
-      userId,
-      referralCode: await createProfileReferralCode(user.email),
-      ...profileData
-    }
-  });
+  const [updatedUser, profile] = await prisma.$transaction([
+    avatarFile
+      ? prisma.user.update({
+          where: { id: userId },
+          data: { avatarUrl: profileData.avatarUrl },
+          select: {
+            id: true,
+            email: true,
+            name: true,
+            username: true,
+            avatarUrl: true,
+            authProvider: true,
+            role: true,
+            referralCode: true,
+            createdAt: true,
+            updatedAt: true,
+            profile: true
+          }
+        })
+      : prisma.user.findUnique({
+          where: { id: userId },
+          select: userWithProfileSelect()
+        }),
+    prisma.profile.upsert({
+      where: { userId },
+      update: profileData,
+      create: {
+        userId,
+        referralCode: await createProfileReferralCode(user.email),
+        ...profileData
+      }
+    })
+  ]);
 
   return toProfileResponse({
-    ...user,
+    ...updatedUser,
     profile
   });
 }

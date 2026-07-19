@@ -3,18 +3,22 @@ import jwt from "jsonwebtoken";
 import { prisma } from "../config/database.js";
 import { env } from "../config/env.js";
 import { ApiError } from "../utils/apiError.js";
+import { getAuthCookie } from "../utils/cookies.js";
 
 export async function requireAuth(req, res, next) {
   const authHeader = req.headers.authorization;
+  let token = getAuthCookie(req);
 
-  if (!authHeader) {
-    return next(new ApiError(401, "Missing authorization header"));
+  if (!token && authHeader) {
+    const [type, headerToken] = authHeader.split(" ");
+
+    if (type === "Bearer" && headerToken) {
+      token = headerToken;
+    }
   }
 
-  const [type, token] = authHeader.split(" ");
-
-  if (type !== "Bearer" || !token) {
-    return next(new ApiError(401, "Invalid authorization header"));
+  if (!token) {
+    return next(new ApiError(401, "Missing authentication token"));
   }
 
   try {
@@ -30,8 +34,8 @@ export async function requireAuth(req, res, next) {
         authProvider: true,
         role: true,
         referralCode: true,
-        createdAt: true
-      }
+        createdAt: true,
+      },
     });
 
     if (!user) {

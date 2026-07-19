@@ -2,7 +2,7 @@
 
 import { FormEvent, useState } from "react";
 import { useRouter } from "next/navigation";
-import { login, register, setToken } from "@/lib/api";
+import { login, register } from "@/lib/api";
 
 type AuthMode = "login" | "register";
 
@@ -24,12 +24,12 @@ export default function AuthPanel() {
     setLoading(true);
 
     try {
-      const result =
-        mode === "login"
-          ? await login(email, password)
-          : await register(email, password, name);
+      if (mode === "login") {
+        await login(email, password);
+      } else {
+        await register(email, password, name);
+      }
 
-      setToken(result.token);
       router.push("/me");
       router.refresh();
     } catch (err) {
@@ -50,7 +50,8 @@ export default function AuthPanel() {
             Đăng nhập để tạo link, theo dõi ví và rút tiền dễ hơn
           </h1>
           <p className="mt-4 max-w-md text-sm leading-6 text-white/85">
-            Một tài khoản dùng cho hồ sơ, ví affiliate, ngân hàng nhận tiền và công cụ tạo link mua sắm.
+            Một tài khoản dùng cho hồ sơ, ví affiliate, ngân hàng nhận tiền và
+            công cụ tạo link mua sắm.
           </p>
         </div>
 
@@ -60,7 +61,10 @@ export default function AuthPanel() {
             ["Ví", "Theo dõi"],
             ["Bank", "Rút tiền"],
           ].map(([title, desc]) => (
-            <div className="rounded-lg border border-white/25 bg-white/10 p-3" key={title}>
+            <div
+              className="rounded-lg border border-white/25 bg-white/10 p-3"
+              key={title}
+            >
               <p className="text-lg font-bold">{title}</p>
               <p className="mt-1 text-white/75">{desc}</p>
             </div>
@@ -70,7 +74,9 @@ export default function AuthPanel() {
 
       <div className="p-6 md:p-8">
         <div className="mb-6">
-          <p className="text-xs font-bold uppercase tracking-wide text-[#df7542]">Tài khoản Affiliate</p>
+          <p className="text-xs font-bold uppercase tracking-wide text-[#df7542]">
+            Tài khoản Affiliate
+          </p>
           <h2 className="mt-2 text-2xl font-bold text-[#3a312b] dark:text-slate-50">
             {mode === "login" ? "Đăng nhập" : "Tạo tài khoản mới"}
           </h2>
@@ -107,20 +113,48 @@ export default function AuthPanel() {
         <form className="space-y-4" onSubmit={handleSubmit}>
           {mode === "register" && (
             <Field label="Họ tên">
-              <input className={inputClassName} value={name} onChange={(event) => setName(event.target.value)} placeholder="Nguyễn Văn Vũ" autoComplete="name" required />
+              <input
+                className={inputClassName}
+                value={name}
+                onChange={(event) => setName(event.target.value)}
+                placeholder="Nguyễn Văn Vũ"
+                autoComplete="name"
+                required
+              />
             </Field>
           )}
 
           <Field label="Gmail">
-            <input className={inputClassName} type="email" value={email} onChange={(event) => setEmail(event.target.value)} placeholder="you@gmail.com" autoComplete="email" required />
+            <input
+              className={inputClassName}
+              type="email"
+              value={email}
+              onChange={(event) => setEmail(event.target.value)}
+              placeholder="you@gmail.com"
+              autoComplete="email"
+              required
+            />
           </Field>
 
           <Field label="Mật khẩu">
-            <input className={inputClassName} type="password" value={password} onChange={(event) => setPassword(event.target.value)} placeholder="Nhập mật khẩu" autoComplete={mode === "login" ? "current-password" : "new-password"} required />
+            <input
+              className={inputClassName}
+              type="password"
+              value={password}
+              onChange={(event) => setPassword(event.target.value)}
+              placeholder="Nhập mật khẩu"
+              autoComplete={
+                mode === "login" ? "current-password" : "new-password"
+              }
+              required
+            />
           </Field>
 
           {error && (
-            <div className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700 dark:border-red-900 dark:bg-red-950/40 dark:text-red-300" role="alert">
+            <div
+              className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700 dark:border-red-900 dark:bg-red-950/40 dark:text-red-300"
+              role="alert"
+            >
               {error}
             </div>
           )}
@@ -129,7 +163,11 @@ export default function AuthPanel() {
             className="min-h-11 w-full cursor-pointer rounded-lg bg-[#df7542] px-4 py-2.5 text-sm font-bold text-white transition hover:bg-[#ca6636] focus:outline-none focus:ring-2 focus:ring-[#df7542]/25 disabled:cursor-not-allowed disabled:bg-[#e8b69b]"
             disabled={loading}
           >
-            {loading ? "Đang xử lý..." : mode === "login" ? "Đăng nhập" : "Đăng ký"}
+            {loading
+              ? "Đang xử lý..."
+              : mode === "login"
+                ? "Đăng nhập"
+                : "Đăng ký"}
           </button>
         </form>
       </div>
@@ -137,10 +175,18 @@ export default function AuthPanel() {
   );
 }
 
-function Field({ label, children }: { label: string; children: React.ReactNode }) {
+function Field({
+  label,
+  children,
+}: {
+  label: string;
+  children: React.ReactNode;
+}) {
   return (
     <label className="block">
-      <span className="text-sm font-semibold text-[#4a403a] dark:text-slate-300">{label}</span>
+      <span className="text-sm font-semibold text-[#4a403a] dark:text-slate-300">
+        {label}
+      </span>
       {children}
     </label>
   );

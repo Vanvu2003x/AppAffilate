@@ -1,5 +1,5 @@
 const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:4000";
-
+let csrfToken: string | null = null;
 export type AuthUser = {
   id: string;
   email: string;
@@ -88,32 +88,61 @@ export type ProductOffer = {
 
 export type AuthResponse = {
   user: AuthUser;
-  token: string;
 };
 
-export function getToken() {
-  if (typeof window === "undefined") {
-    return null;
+export type ChangePasswordPayload = {
+  currentPassword: string;
+  newPassword: string;
+};
+
+// export function getToken() {
+//   if (typeof window === "undefined") {
+//     return null;
+//   }
+
+//   return window.localStorage.getItem("auth_token");
+// }
+
+// export function setToken(token: string) {
+//   window.localStorage.setItem("auth_token", token);
+// }
+
+// export function clearToken() {
+//   window.localStorage.removeItem("auth_token");
+// }
+async function getCsrfToken() {
+  if (csrfToken) {
+    return csrfToken;
   }
 
-  return window.localStorage.getItem("auth_token");
-}
+  const response = await fetch(`${API_URL}/api/csrf-token`, {
+    credentials: "include",
+  });
 
-export function setToken(token: string) {
-  window.localStorage.setItem("auth_token", token);
-}
+  const data = await response.json();
 
-export function clearToken() {
-  window.localStorage.removeItem("auth_token");
-}
+  if (!response.ok || !data?.csrfToken) {
+    throw new Error(data?.message || "Could not get CSRF token");
+  }
 
+  csrfToken = data.csrfToken;
+  return csrfToken;
+}
+function needsCsrf(method?: string) {
+  const normalizedMethod = (method || "GET").toUpperCase();
+  return !["GET", "HEAD", "OPTIONS"].includes(normalizedMethod);
+}
 export async function login(email: string, password: string) {
   return request<AuthResponse>("/api/auth/login", {
     method: "POST",
     body: JSON.stringify({ email, password }),
   });
 }
-
+export async function logout() {
+  return request<{ message: string }>("/api/auth/logout", {
+    method: "POST",
+  });
+}
 export async function register(email: string, password: string, name: string) {
   return request<AuthResponse>("/api/auth/register", {
     method: "POST",
@@ -123,39 +152,65 @@ export async function register(email: string, password: string, name: string) {
 
 export async function getCurrentProfile() {
   return request<{ data: Profile }>("/api/users/me", {
-    headers: authHeaders(),
+    // headers: authHeaders(),
   });
 }
 
 export async function getCurrentAuthUser() {
   return request<AuthUser>("/api/auth/me", {
-    headers: authHeaders(),
+    // headers: authHeaders(),
   });
 }
 
 export async function updateProfile(data: Partial<Profile>) {
   return request<{ data: Profile }>("/api/users/me", {
     method: "PATCH",
-    headers: authHeaders(),
+    // headers: authHeaders(),
     body: JSON.stringify(data),
   });
 }
 
+export async function updateProfileFormData(data: FormData) {
+  return request<{ data: Profile }>("/api/users/me", {
+    method: "PATCH",
+    body: data,
+  });
+}
+
+export async function changePassword(data: ChangePasswordPayload) {
+  return request<{ message: string }>("/api/users/me/password", {
+    method: "PATCH",
+    body: JSON.stringify(data),
+  });
+}
+
+export function getAssetUrl(path?: string | null) {
+  if (!path) {
+    return null;
+  }
+
+  if (path.startsWith("http://") || path.startsWith("https://")) {
+    return path;
+  }
+
+  return `${API_URL}${path}`;
+}
+
 export async function getWallet() {
   return request<{ data: Wallet }>("/api/wallet", {
-    headers: authHeaders(),
+    // headers: authHeaders(),
   });
 }
 
 export async function getBanks() {
   return request<{ data: Bank[] }>("/api/wallet/banks", {
-    headers: authHeaders(),
+    // headers: authHeaders(),
   });
 }
 
 export async function getBankAccounts() {
   return request<{ data: BankAccount[] }>("/api/wallet/bank-accounts", {
-    headers: authHeaders(),
+    // headers: authHeaders(),
   });
 }
 
@@ -167,7 +222,7 @@ export async function createBankAccount(data: {
 }) {
   return request<{ data: BankAccount }>("/api/wallet/bank-accounts", {
     method: "POST",
-    headers: authHeaders(),
+    // headers: authHeaders(),
     body: JSON.stringify(data),
   });
 }
@@ -175,14 +230,14 @@ export async function createBankAccount(data: {
 export async function deleteBankAccount(id: string) {
   return request<void>(`/api/wallet/bank-accounts/${id}`, {
     method: "DELETE",
-    headers: authHeaders(),
+    // headers: authHeaders(),
   });
 }
 
 export async function createAffiliateLink(originUrl: string) {
   return request<{ data: AffiliateLinkResult }>("/api/affiliate/links", {
     method: "POST",
-    headers: authHeaders(),
+    // headers: authHeaders(),
     body: JSON.stringify({ originUrl }),
   });
 }
@@ -194,26 +249,41 @@ export async function getShopeeOffers(keyword: string) {
     limit: "10",
   });
 
-  return request<{ data: { nodes: ProductOffer[] } }>(`/api/shopee/product-offers?${params}`, {
-    headers: authHeaders(),
-  });
+  return request<{ data: { nodes: ProductOffer[] } }>(
+    `/api/shopee/product-offers?${params}`,
+    {
+      // headers: authHeaders(),
+    },
+  );
 }
 
-function authHeaders(): Record<string, string> {
-  const token = getToken();
+// function authHeaders(): Record<string, string> {
+//   const token = getToken();
 
-  return token ? { Authorization: `Bearer ${token}` } : {};
-}
+//   return token ? { Authorization: `Bearer ${token}` } : {};
+// }
 
 async function request<T>(path: string, init: RequestInit = {}) {
   const isFormData = init.body instanceof FormData;
+  const csrfHeader = needsCsrf(init.method)
+    ? { "X-CSRF-Token": await getCsrfToken() }
+    : {};
+  const headers = new Headers(init.headers);
+
+  if (!isFormData && !headers.has("Content-Type")) {
+    headers.set("Content-Type", "application/json");
+  }
+
+  Object.entries(csrfHeader).forEach(([key, value]) => {
+    headers.set(key, value);
+  });
+
   const response = await fetch(`${API_URL}${path}`, {
     ...init,
-    headers: {
-      ...(isFormData ? {} : { "Content-Type": "application/json" }),
-      ...(init.headers || {}),
-    },
+    credentials: "include",
+    headers,
   });
+
   const data = await response.json().catch(() => null);
 
   if (!response.ok) {

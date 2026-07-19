@@ -1,0 +1,48 @@
+services:
+  # 1. Database MySQL
+  mysql-db:
+    image: mysql:8.0
+    container_name: affiliate_mysql
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: 123456
+      MYSQL_DATABASE: avu # Tên database sẽ tự động được tạo
+    ports:
+      # Chuyển hẳn sang cổng 3399 để đảm bảo 100% không bị trùng với phần mềm nào
+      - "3399:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql # Lưu trữ data để khi tắt Docker không bị mất dữ liệu
+
+  # 2. Backend API
+  backend:
+    build: ./backend
+    container_name: affiliate_backend
+    restart: always
+    ports:
+      - "4000:4000"
+    environment:
+      # BẮT BUỘC SỬA LẠI CHỖ NÀY: Dùng tên 'mysql-db' và cổng nội bộ '3306'
+      - DATABASE_URL=mysql://root:123456@mysql-db:3306/avu
+      - PORT=4000
+      - CORS_ORIGIN=http://localhost:3000
+    depends_on:
+      - mysql-db
+    # ---> THÊM DÒNG DƯỚI ĐÂY ĐỂ TỰ ĐỘNG CHẠY DATABASE <---
+    command: sh -c "npx prisma db push && npm run dev"
+
+  # 3. Frontend Next.js
+  frontend:
+    build: ./frontend
+    container_name: affiliate_frontend
+    restart: always
+    ports:
+      - "3000:3000"
+    environment:
+      # URL để frontend gọi API backend (chạy ở localhost)
+      - NEXT_PUBLIC_API_URL=http://localhost:4000
+    depends_on:
+      - backend
+
+# Khai báo volume cho Database
+volumes:
+  mysql_data:
