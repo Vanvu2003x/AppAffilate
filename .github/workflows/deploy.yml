@@ -1,0 +1,27 @@
+name: Tự động Deploy Dự án 2 lên VPS
+
+on:
+  push:
+    branches:
+      - pro
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Kết nối VPS, Cập nhật Code và Build Docker
+        uses: appleboy/ssh-action@master
+        with:
+          host: ${{ secrets.VPS_HOST }}
+          username: ${{ secrets.VPS_USERNAME }}
+          key: ${{ secrets.VPS_SSH_KEY }}
+          script: |
+            # 1. Di chuyển vào thư mục dự án trên VPS
+            cd /root/appaffiliate
+
+            # 2. Lấy code mới nhất từ nhánh pro
+            git pull origin pro
+
+            # 3. Build và chạy lại các container
+            docker compose down
+            docker compose up -d --build
