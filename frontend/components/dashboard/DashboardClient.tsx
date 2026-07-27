@@ -166,7 +166,7 @@ export default function DashboardClient() {
               </Link>
               <a
                 className={secondaryButtonClassName}
-                href="http://localhost:4000/api/docs"
+                href="[https://testaff.serveblog.net/api/docs](https://testaff.serveblog.net/api/docs)"
                 target="_blank"
               >
                 Mở Swagger

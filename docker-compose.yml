@@ -39,7 +39,7 @@ services:
       - "3000:3000"
     environment:
       # URL để frontend gọi API backend (chạy ở localhost)
-      - NEXT_PUBLIC_API_URL=http://localhost:4000
+      - NEXT_PUBLIC_API_URL=[https://testaff.serveblog.net](https://testaff.serveblog.net)
     depends_on:
       - backend
 
