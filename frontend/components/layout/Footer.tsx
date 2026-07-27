@@ -6,27 +6,40 @@ export default function Footer() {
       <div className="container mx-auto grid gap-6 px-4 py-6 sm:gap-8 sm:py-8 md:grid-cols-[1.2fr_1fr_1fr] md:px-8">
         <div>
           <div className="flex items-center gap-2">
-            <span className="text-lg font-extrabold tracking-tight text-[#c65f2f] dark:text-white sm:text-xl">OH!CHUAN</span>
+            <span className="text-lg font-extrabold tracking-tight text-[#c65f2f] dark:text-white sm:text-xl">
+              OH!CHUAN
+            </span>
             <span className="rounded border border-[#efd7c8] bg-[#fff6ef] px-3.5 py-0.5 text-[10px] font-bold tracking-widest text-[#df7542] sm:px-4.5 sm:py-1 sm:text-xs">
               PRO
             </span>
           </div>
           <p className="mt-2 max-w-sm text-[13px] leading-6 text-[#6f625b] dark:text-slate-400 sm:mt-3 sm:text-sm">
-            Nền tảng hỗ trợ tạo link mua sắm, theo dõi chiết khấu và quản lý số dư affiliate.
+            Nền tảng hỗ trợ tạo link mua sắmm, theo dõi chiết khấu và quản lý số
+            dư affiliate.
           </p>
         </div>
 
         <div>
-          <h2 className="text-[13px] font-bold text-[#3a312b] dark:text-slate-50 sm:text-sm">Liên kết</h2>
+          <h2 className="text-[13px] font-bold text-[#3a312b] dark:text-slate-50 sm:text-sm">
+            Liên kết
+          </h2>
           <div className="mt-2 grid gap-1.5 text-[13px] text-[#6f625b] dark:text-slate-400 sm:mt-3 sm:gap-2 sm:text-sm">
-            <Link href="/" className="hover:text-[#df7542]">Trang chủ</Link>
-            <Link href="/dashboard" className="hover:text-[#df7542]">Dashboard</Link>
-            <Link href="/me" className="hover:text-[#df7542]">Tài khoản</Link>
+            <Link href="/" className="hover:text-[#df7542]">
+              Trang chủ
+            </Link>
+            <Link href="/dashboard" className="hover:text-[#df7542]">
+              Dashboard
+            </Link>
+            <Link href="/me" className="hover:text-[#df7542]">
+              Tài khoản
+            </Link>
           </div>
         </div>
 
         <div>
-          <h2 className="text-[13px] font-bold text-[#3a312b] dark:text-slate-50 sm:text-sm">Hỗ trợ</h2>
+          <h2 className="text-[13px] font-bold text-[#3a312b] dark:text-slate-50 sm:text-sm">
+            Hỗ trợ
+          </h2>
           <div className="mt-2 grid gap-1.5 text-[13px] text-[#6f625b] dark:text-slate-400 sm:mt-3 sm:gap-2 sm:text-sm">
             <span>Email: support@ohchuan.vn</span>
             <span>Zalo / Telegram: OHCHUAN</span>
