@@ -3,35 +3,49 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-  --brand-primary: #df7542;
-  --brand-primary-hover: #ca6636;
-  --brand-warm: #ee895c;
-  --brand-accent: #c65f2f;
-  --brand-ink: #3a312b;
-  --brand-line: #f0ded3;
-  --brand-soft: #fff8f2;
+  /* Giao diện sáng: Đổi nền từ trắng/sáng sang màu be/xám nhạt trầm hơn */
+  --background: #ebe6e2;
+  --foreground: #1c1815;
+
+  /* Màu cam được làm "cháy" hơn, ngả sang tone nâu đất/đỏ gạch */
+  --brand-primary: #a84b1d;
+  --brand-primary-hover: #8a3a14;
+  --brand-warm: #c46231;
+  --brand-accent: #8f3c14;
+  --brand-ink: #1c1815;
+
+  /* Các đường viền và khối nền phụ tối màu xuống một chút */
+  --brand-line: #d1c7c0;
+  --brand-soft: #e0d6ce;
+}
+
+.dark {
+  /* Giao diện tối: Làm nền đen sâu hơn, bớt ám xanh của Slate */
+  --background: #0a0a0a;
+  --foreground: #d4d4d4;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-brand-primary: var(--brand-primary);
+  --color-brand-primary-hover: var(--brand-primary-hover);
+  --color-brand-warm: var(--brand-warm);
+  --color-brand-accent: var(--brand-accent);
+  --color-brand-ink: var(--brand-ink);
+  --color-brand-line: var(--brand-line);
+  --color-brand-soft: var(--brand-soft);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-.dark {
-  --background: #0f172a;
-  --foreground: #e5e7eb;
-}
-
 body {
-  background: var(--background);
+  background-color: var(--background);
   color: var(--foreground);
 }
 
 * {
   transition-property: background-color, border-color, color, fill, stroke;
-  transition-duration: 150ms;
+  transition-duration: 200ms;
+  transition-timing-function: ease-in-out;
 }

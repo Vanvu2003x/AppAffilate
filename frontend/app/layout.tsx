@@ -33,7 +33,7 @@ export default function RootLayout({
         </Script>
       </head>
       <body
-        className={`${inter.className} bg-[#fff8f2] text-[#3a312b] dark:bg-slate-950 dark:text-slate-100`}
+        className={`${inter.className} bg-background text-foreground`}
         suppressHydrationWarning
       >
         <Header />

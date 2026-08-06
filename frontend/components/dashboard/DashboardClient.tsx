@@ -22,13 +22,13 @@ import {
 } from "@/lib/api";
 
 const inputClassName =
-  "mt-1 min-h-11 w-full rounded-lg border border-[#ead6c9] bg-white px-3 py-2 text-[#3a312b] outline-none transition focus:border-[#df7542] focus:ring-2 focus:ring-[#df7542]/20 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-50 dark:focus:border-[#df7542]";
+  "mt-1 min-h-11 w-full rounded-lg border border-brand-line bg-background px-3 py-2 text-foreground outline-none transition focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/20 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-50 dark:focus:border-brand-primary";
 
 const primaryButtonClassName =
-  "min-h-11 cursor-pointer rounded-lg bg-[#df7542] px-4 py-2 text-sm font-bold text-white transition hover:bg-[#ca6636] focus:outline-none focus:ring-2 focus:ring-[#df7542]/25 disabled:cursor-not-allowed disabled:bg-[#e8b69b]";
+  "min-h-11 cursor-pointer rounded-lg bg-brand-primary px-4 py-2 text-sm font-bold text-white transition hover:bg-brand-primary-hover focus:outline-none focus:ring-2 focus:ring-brand-primary/25 disabled:cursor-not-allowed disabled:bg-brand-primary/50";
 
 const secondaryButtonClassName =
-  "block min-h-11 rounded-lg border border-[#efc6ad] px-4 py-2.5 text-center text-sm font-bold text-[#c65f2f] transition hover:bg-[#fff4ed] focus:outline-none focus:ring-2 focus:ring-[#df7542]/20 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-900";
+  "block min-h-11 rounded-lg border border-brand-line px-4 py-2.5 text-center text-sm font-bold text-brand-accent transition hover:bg-brand-soft focus:outline-none focus:ring-2 focus:ring-brand-primary/20 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-900";
 
 export default function DashboardClient() {
   const router = useRouter();
@@ -88,14 +88,14 @@ export default function DashboardClient() {
       <div className="grid gap-3 lg:grid-cols-3">
         {Array.from({ length: 6 }).map((_, index) => (
           <section
-            className="rounded-xl border border-[#f0ded3] bg-white p-5 dark:border-slate-800 dark:bg-slate-900"
+            className="rounded-xl border border-brand-line bg-background p-5 dark:border-slate-800 dark:bg-slate-900 transition-colors"
             key={index}
           >
-            <div className="h-5 w-32 animate-pulse rounded bg-[#fff0e7] dark:bg-slate-800" />
+            <div className="h-5 w-32 animate-pulse rounded bg-brand-soft dark:bg-slate-800" />
             <div className="mt-5 space-y-3">
-              <div className="h-4 animate-pulse rounded bg-[#fff4ed] dark:bg-slate-800" />
-              <div className="h-4 w-2/3 animate-pulse rounded bg-[#fff4ed] dark:bg-slate-800" />
-              <div className="h-10 animate-pulse rounded bg-[#fff4ed] dark:bg-slate-800" />
+              <div className="h-4 animate-pulse rounded bg-brand-soft/80 dark:bg-slate-800" />
+              <div className="h-4 w-2/3 animate-pulse rounded bg-brand-soft/80 dark:bg-slate-800" />
+              <div className="h-10 animate-pulse rounded bg-brand-soft/80 dark:bg-slate-800" />
             </div>
           </section>
         ))}
@@ -117,13 +117,13 @@ export default function DashboardClient() {
           title="Tài khoản"
           description="Thông tin đăng nhập, mã giới thiệu và ngân hàng mặc định."
         >
-          <p className="text-xl font-bold text-[#3a312b] dark:text-slate-50">
+          <p className="text-xl font-bold text-foreground dark:text-slate-50 transition-colors">
             {profile?.displayName || profile?.fullName || "User"}
           </p>
-          <p className="mt-1 text-sm text-[#7b6b62] dark:text-slate-400">
+          <p className="mt-1 text-sm text-foreground/70 dark:text-slate-400 transition-colors">
             {profile?.gmail}
           </p>
-          <div className="mt-4 grid gap-2 border-t border-[#f5e5da] pt-4 text-sm dark:border-slate-800">
+          <div className="mt-4 grid gap-2 border-t border-brand-line/60 pt-4 text-sm dark:border-slate-800 transition-colors">
             <Row label="User ID" value={profile?.userId || "-"} />
             <Row label="Mã giới thiệu" value={profile?.referralCode || "-"} />
             <Row
@@ -166,7 +166,7 @@ export default function DashboardClient() {
               </Link>
               <a
                 className={secondaryButtonClassName}
-                href="[https://testaff.serveblog.net/api/docs](https://testaff.serveblog.net/api/docs)"
+                href="https://testaff.serveblog.net/api/docs"
                 target="_blank"
               >
                 Mở Swagger
@@ -242,7 +242,7 @@ function ProfileForm({
         <Input label="Số điện thoại" value={phone} onChange={setPhone} />
         <Input label="Ngày sinh" type="date" value={dob} onChange={setDob} />
         <label className="block">
-          <span className="text-sm font-semibold text-[#4a403a] dark:text-slate-300">
+          <span className="text-sm font-semibold text-foreground/80 dark:text-slate-300 transition-colors">
             Giới tính
           </span>
           <select
@@ -258,7 +258,7 @@ function ProfileForm({
         </label>
         <Input label="Địa chỉ" value={address} onChange={setAddress} />
         <label className="block md:col-span-2">
-          <span className="text-sm font-semibold text-[#4a403a] dark:text-slate-300">
+          <span className="text-sm font-semibold text-foreground/80 dark:text-slate-300 transition-colors">
             Bio
           </span>
           <textarea
@@ -272,7 +272,7 @@ function ProfileForm({
             {saving ? "Đang lưu..." : "Lưu hồ sơ"}
           </button>
           {message && (
-            <span className="text-sm text-[#7b6b62] dark:text-slate-400">
+            <span className="text-sm text-foreground/70 dark:text-slate-400 transition-colors">
               {message}
             </span>
           )}
@@ -329,18 +329,18 @@ function AffiliateTool() {
         <p className="mt-3 text-sm text-red-600 dark:text-red-300">{message}</p>
       )}
       {result && (
-        <div className="mt-4 rounded-lg border border-[#efc6ad] bg-[#fff4ed] p-4 dark:border-slate-800 dark:bg-slate-950/40">
-          <p className="text-xs font-bold uppercase text-[#c65f2f]">
+        <div className="mt-4 rounded-lg border border-brand-line bg-brand-soft p-4 dark:border-slate-800 dark:bg-slate-950/40 transition-colors">
+          <p className="text-xs font-bold uppercase text-brand-accent transition-colors">
             Affiliate URL
           </p>
           <a
-            className="mt-1 block break-all text-sm font-bold text-[#3a312b] dark:text-slate-100"
+            className="mt-1 block break-all text-sm font-bold text-foreground dark:text-slate-100 transition-colors"
             href={result.affiliateUrl}
             target="_blank"
           >
             {result.affiliateUrl}
           </a>
-          <p className="mt-2 text-sm text-[#7b4a2f] dark:text-slate-300">
+          <p className="mt-2 text-sm text-foreground/80 dark:text-slate-300 transition-colors">
             Hoa hồng hiển thị: {result.commission?.displayed.rate ?? "-"}% /{" "}
             {formatVnd(result.commission?.displayed.amount || 0)}
           </p>
@@ -399,7 +399,7 @@ function BankAccountTool({
     >
       <form className="grid gap-3 md:grid-cols-4" onSubmit={submit}>
         <label className="block">
-          <span className="text-sm font-semibold text-[#4a403a] dark:text-slate-300">
+          <span className="text-sm font-semibold text-foreground/80 dark:text-slate-300 transition-colors">
             Ngân hàng
           </span>
           <select
@@ -427,13 +427,13 @@ function BankAccountTool({
         <button className={`${primaryButtonClassName} md:mt-6`}>Thêm</button>
       </form>
       {message && (
-        <p className="mt-3 text-sm text-[#7b6b62] dark:text-slate-400">
+        <p className="mt-3 text-sm text-foreground/70 dark:text-slate-400 transition-colors">
           {message}
         </p>
       )}
-      <div className="mt-4 overflow-hidden rounded-lg border border-[#f0ded3] dark:border-slate-800">
+      <div className="mt-4 overflow-hidden rounded-lg border border-brand-line dark:border-slate-800 transition-colors">
         {accounts.length === 0 && (
-          <div className="px-3 py-4 text-sm text-[#7b6b62] dark:text-slate-400">
+          <div className="px-3 py-4 text-sm text-foreground/70 dark:text-slate-400 transition-colors">
             Chưa có tài khoản ngân hàng. Thêm tài khoản đầu tiên để sẵn sàng rút
             tiền.
           </div>
@@ -441,19 +441,19 @@ function BankAccountTool({
         {accounts.map((account) => (
           <div
             key={account.id}
-            className="flex items-center justify-between gap-3 border-b border-[#f5e5da] px-3 py-3 last:border-b-0 dark:border-slate-800"
+            className="flex items-center justify-between gap-3 border-b border-brand-line/60 px-3 py-3 last:border-b-0 dark:border-slate-800 transition-colors"
           >
             <div>
-              <p className="font-semibold text-[#3a312b] dark:text-slate-100">
+              <p className="font-semibold text-foreground dark:text-slate-100 transition-colors">
                 {account.bankShortName || account.bankName} -{" "}
                 {account.accountNumber}
               </p>
-              <p className="text-sm text-[#7b6b62] dark:text-slate-400">
+              <p className="text-sm text-foreground/70 dark:text-slate-400 transition-colors">
                 {account.accountName}
               </p>
             </div>
             <button
-              className="min-h-10 cursor-pointer rounded-lg px-3 text-sm font-semibold text-[#df7542] transition hover:bg-[#fff4ed] focus:outline-none focus:ring-2 focus:ring-[#df7542]/20 dark:hover:bg-slate-900"
+              className="min-h-10 cursor-pointer rounded-lg px-3 text-sm font-semibold text-brand-primary transition hover:bg-brand-soft focus:outline-none focus:ring-2 focus:ring-brand-primary/20 dark:hover:bg-slate-900"
               onClick={() => remove(account.id)}
               type="button"
             >
@@ -505,22 +505,22 @@ function ShopeeOfferTool() {
       )}
       <div className="mt-4 grid gap-2">
         {offers.length === 0 && (
-          <div className="rounded-lg border border-dashed border-[#efc6ad] bg-[#fff8f2] p-4 text-sm text-[#7b6b62] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-400">
+          <div className="rounded-lg border border-dashed border-brand-line bg-brand-soft p-4 text-sm text-foreground/70 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-400 transition-colors">
             Chưa có sản phẩm nào. Nhập từ khóa và bấm Tìm để thử.
           </div>
         )}
         {offers.map((offer, index) => (
           <div
-            className="rounded-lg border border-[#f0ded3] bg-[#fff8f2] p-3 dark:border-slate-800 dark:bg-slate-950"
+            className="rounded-lg border border-brand-line bg-brand-soft p-3 dark:border-slate-800 dark:bg-slate-950 transition-colors"
             key={`${offer.itemId}-${index}`}
           >
-            <p className="font-semibold text-[#3a312b] dark:text-slate-100">
+            <p className="font-semibold text-foreground dark:text-slate-100 transition-colors">
               {offer.productName || "Sản phẩm"}
             </p>
-            <p className="text-sm text-[#7b6b62] dark:text-slate-400">
+            <p className="text-sm text-foreground/70 dark:text-slate-400 transition-colors">
               {offer.shopName}
             </p>
-            <p className="mt-2 text-sm font-semibold text-[#df7542]">
+            <p className="mt-2 text-sm font-semibold text-brand-primary transition-colors">
               HH hiển thị: {offer.commission?.displayed.rate ?? "-"}%
             </p>
           </div>
@@ -543,14 +543,14 @@ function Panel({
 }) {
   return (
     <section
-      className={`rounded-xl border border-[#f0ded3] bg-white shadow-[0_8px_28px_rgba(223,117,66,0.04)] dark:border-slate-800 dark:bg-slate-900 ${className}`}
+      className={`rounded-xl border border-brand-line bg-background shadow-xl shadow-brand-primary/5 dark:border-slate-800 dark:bg-slate-900 transition-colors ${className}`}
     >
-      <div className="border-b border-[#f5e5da] px-5 py-4 dark:border-slate-800">
-        <h2 className="text-base font-bold text-[#3a312b] dark:text-slate-50">
+      <div className="border-b border-brand-line/60 px-5 py-4 dark:border-slate-800 transition-colors">
+        <h2 className="text-base font-bold text-foreground dark:text-slate-50 transition-colors">
           {title}
         </h2>
         {description && (
-          <p className="mt-1 text-sm leading-6 text-[#7b6b62] dark:text-slate-400">
+          <p className="mt-1 text-sm leading-6 text-foreground/70 dark:text-slate-400 transition-colors">
             {description}
           </p>
         )}
@@ -562,11 +562,13 @@ function Panel({
 
 function Metric({ label, value }: { label: string; value: string }) {
   return (
-    <section className="rounded-xl border border-[#f0ded3] bg-white p-5 shadow-[0_8px_28px_rgba(223,117,66,0.04)] dark:border-slate-800 dark:bg-slate-900">
-      <p className="text-sm font-medium text-[#7b6b62] dark:text-slate-400">
+    <section className="rounded-xl border border-brand-line bg-background p-5 shadow-xl shadow-brand-primary/5 dark:border-slate-800 dark:bg-slate-900 transition-colors">
+      <p className="text-sm font-medium text-foreground/70 dark:text-slate-400 transition-colors">
         {label}
       </p>
-      <p className="mt-3 text-2xl font-bold text-[#df7542]">{value}</p>
+      <p className="mt-3 text-2xl font-bold text-brand-primary transition-colors">
+        {value}
+      </p>
     </section>
   );
 }
@@ -584,7 +586,7 @@ function Input({
 }) {
   return (
     <label className="block">
-      <span className="text-sm font-semibold text-[#4a403a] dark:text-slate-300">
+      <span className="text-sm font-semibold text-foreground/80 dark:text-slate-300 transition-colors">
         {label}
       </span>
       <input
@@ -600,8 +602,10 @@ function Input({
 function Row({ label, value }: { label: string; value: string }) {
   return (
     <div className="flex justify-between gap-3">
-      <span className="text-[#7b6b62] dark:text-slate-400">{label}</span>
-      <span className="break-all text-right font-semibold text-[#3a312b] dark:text-slate-100">
+      <span className="text-foreground/70 dark:text-slate-400 transition-colors">
+        {label}
+      </span>
+      <span className="break-all text-right font-semibold text-foreground dark:text-slate-100 transition-colors">
         {value}
       </span>
     </div>

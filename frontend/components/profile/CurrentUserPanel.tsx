@@ -33,12 +33,12 @@ export default function CurrentUserPanel() {
 
   if (loading) {
     return (
-      <div className="rounded-xl border border-[#f0ded3] bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
-        <div className="h-5 w-44 animate-pulse rounded bg-[#fff0e7] dark:bg-slate-800" />
+      <div className="rounded-xl border border-brand-line bg-background p-6 dark:border-slate-800 dark:bg-slate-900 transition-colors">
+        <div className="h-5 w-44 animate-pulse rounded bg-brand-soft dark:bg-slate-800" />
         <div className="mt-4 grid gap-3 md:grid-cols-2">
           {Array.from({ length: 6 }).map((_, index) => (
             <div
-              className="h-16 animate-pulse rounded bg-[#fff4ed] dark:bg-slate-800"
+              className="h-16 animate-pulse rounded bg-brand-soft/80 dark:bg-slate-800"
               key={index}
             />
           ))}
@@ -49,12 +49,12 @@ export default function CurrentUserPanel() {
 
   if (error || !profile) {
     return (
-      <div className="rounded-xl border border-red-200 bg-red-50 p-6 dark:border-red-900 dark:bg-red-950/40">
+      <div className="rounded-xl border border-red-200 bg-red-50 p-6 dark:border-red-900 dark:bg-red-950/40 transition-colors">
         <p className="text-sm text-red-700 dark:text-red-300">
           {error || "Chưa đăng nhập"}
         </p>
         <Link
-          className="mt-4 inline-flex text-sm font-semibold text-[#df7542]"
+          className="mt-4 inline-flex text-sm font-semibold text-brand-primary"
           href="/login"
         >
           Về trang đăng nhập
@@ -64,26 +64,26 @@ export default function CurrentUserPanel() {
   }
 
   return (
-    <section className="overflow-hidden rounded-xl border border-[#f0ded3] bg-white shadow-[0_8px_28px_rgba(223,117,66,0.04)] dark:border-slate-800 dark:bg-slate-900">
-      <div className="flex flex-col gap-5 border-b border-[#f5e5da] bg-[#fff8f2] p-5 dark:border-slate-800 dark:bg-slate-950 md:flex-row md:items-center md:justify-between">
+    <section className="overflow-hidden rounded-xl border border-brand-line bg-background shadow-xl shadow-brand-primary/5 dark:border-slate-800 dark:bg-slate-900 transition-colors">
+      <div className="flex flex-col gap-5 border-b border-brand-line/60 bg-brand-soft/50 p-5 dark:border-slate-800 dark:bg-slate-950 md:flex-row md:items-center md:justify-between transition-colors">
         <div className="flex items-center gap-4">
-          <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-[#df7542] text-xl font-bold text-white ring-2 ring-[#ffd9c3]">
+          <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-brand-primary text-xl font-bold text-white ring-2 ring-brand-soft transition-colors">
             {(profile.displayName || profile.fullName || profile.gmail)
               .slice(0, 1)
               .toUpperCase()}
           </div>
           <div>
-            <h2 className="text-xl font-bold text-[#3a312b] dark:text-slate-50">
+            <h2 className="text-xl font-bold text-foreground dark:text-slate-50 transition-colors">
               {profile.displayName || profile.fullName || "User"}
             </h2>
-            <p className="text-sm text-[#7b6b62] dark:text-slate-400">
+            <p className="text-sm text-foreground/70 dark:text-slate-400 transition-colors">
               {profile.gmail}
             </p>
           </div>
         </div>
 
         <button
-          className="min-h-11 cursor-pointer rounded-lg border border-[#efc6ad] px-4 py-2 text-sm font-bold text-[#df7542] transition hover:bg-[#fff4ed] focus:outline-none focus:ring-2 focus:ring-[#df7542]/20 dark:border-slate-700 dark:hover:bg-slate-900"
+          className="min-h-11 cursor-pointer rounded-lg border border-brand-line px-4 py-2 text-sm font-bold text-brand-primary transition hover:bg-brand-soft focus:outline-none focus:ring-2 focus:ring-brand-primary/20 dark:border-slate-700 dark:hover:bg-slate-900"
           onClick={logout}
           type="button"
         >
@@ -110,9 +110,11 @@ export default function CurrentUserPanel() {
 
 function Info({ label, value }: { label: string; value: string }) {
   return (
-    <div className="rounded-lg border border-[#f0ded3] bg-[#fff8f2] px-4 py-3 dark:border-slate-800 dark:bg-slate-950">
-      <p className="text-xs font-bold uppercase text-[#df7542]">{label}</p>
-      <p className="mt-1 break-words text-sm font-semibold text-[#3a312b] dark:text-slate-100">
+    <div className="rounded-lg border border-brand-line bg-brand-soft px-4 py-3 dark:border-slate-800 dark:bg-slate-950 transition-colors">
+      <p className="text-xs font-bold uppercase text-brand-primary transition-colors">
+        {label}
+      </p>
+      <p className="mt-1 break-words text-sm font-semibold text-foreground dark:text-slate-100 transition-colors">
         {value}
       </p>
     </div>
