@@ -1,11 +1,48 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import ThemeToggle from "./ThemeToggle";
+import { getCurrentAuthUser, type AuthUser } from "@/lib/api";
 
 export default function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [notificationOpen, setNotificationOpen] = useState(false);
+  const [user, setUser] = useState<AuthUser | null>(null);
+  const [isLoadingUser, setIsLoadingUser] = useState(true);
+  const notificationRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    async function checkAuth() {
+      try {
+        const authUser = await getCurrentAuthUser();
+        setUser(authUser);
+      } catch (error) {
+        setUser(null);
+      } finally {
+        setIsLoadingUser(false);
+      }
+    }
+
+    checkAuth();
+  }, []);
+
+  useEffect(() => {
+    function handleClickOutside(event: MouseEvent) {
+      if (
+        notificationOpen &&
+        notificationRef.current &&
+        !notificationRef.current.contains(event.target as Node)
+      ) {
+        setNotificationOpen(false);
+      }
+    }
+
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, [notificationOpen]);
 
   return (
     <header className="sticky top-0 z-50 w-full bg-background text-foreground dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200">
@@ -59,6 +96,7 @@ export default function Header() {
               aria-label="Thông báo"
               className="relative hidden h-10 w-10 items-center justify-center rounded-xl border border-brand-line text-brand-accent hover:border-brand-primary hover:bg-brand-soft dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800 transition-colors sm:flex sm:h-11 sm:w-11"
               type="button"
+              onClick={() => setNotificationOpen(!notificationOpen)}
             >
               <svg
                 aria-hidden="true"
@@ -131,6 +169,92 @@ export default function Header() {
           </div>
         </div>
       </div>
+
+      {notificationOpen && (
+        <div
+          ref={notificationRef}
+          className="absolute right-4 top-[4.5rem] z-[60] w-80 rounded-xl border border-brand-line bg-white shadow-xl dark:border-slate-700 dark:bg-slate-900 sm:right-5 md:right-10"
+        >
+          <div className="p-4">
+            <div className="mb-3 flex items-center justify-between">
+              <h3 className="text-sm font-semibold text-foreground dark:text-slate-100">
+                Thông báo
+              </h3>
+              <button
+                onClick={() => setNotificationOpen(false)}
+                className="text-gray-400 hover:text-gray-600 dark:hover:text-gray-300"
+                aria-label="Đóng thông báo"
+              >
+                <svg
+                  className="h-5 w-5"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    d="M6 18 18 6M6 6l12 12"
+                  />
+                </svg>
+              </button>
+            </div>
+            <div className="py-8 text-center">
+              {isLoadingUser ? (
+                <div className="flex justify-center">
+                  <div className="h-6 w-6 animate-spin rounded-full border-2 border-brand-primary border-t-transparent"></div>
+                </div>
+              ) : user ? (
+                <div className="space-y-2">
+                  <svg
+                    className="mx-auto h-12 w-12 text-gray-300 dark:text-slate-600"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.5"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      d="M14.857 17.082a23.848 23.848 0 005.454-1.31A8.967 8.967 0 0118 9.75v-.7V9A6 6 0 006 9v.75a8.967 8.967 0 01-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 01-5.714 0m5.714 0a3 3 0 11-5.714 0"
+                    />
+                  </svg>
+                  <p className="text-sm text-gray-500 dark:text-slate-400">
+                    Chưa có thông báo
+                  </p>
+                </div>
+              ) : (
+                <div className="space-y-2">
+                  <svg
+                    className="mx-auto h-12 w-12 text-gray-300 dark:text-slate-600"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.5"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"
+                    />
+                  </svg>
+                  <p className="text-sm text-gray-500 dark:text-slate-400">
+                    Vui lòng đăng nhập để xem thông báo
+                  </p>
+                  <Link
+                    href="/login"
+                    className="inline-block mt-2 rounded-lg bg-brand-primary px-4 py-2 text-sm font-semibold text-white hover:bg-brand-primary/90 transition-colors"
+                    onClick={() => setNotificationOpen(false)}
+                  >
+                    Đăng nhập
+                  </Link>
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
 
       {mobileMenuOpen && (
         <div className="absolute inset-x-0 top-full z-[60] border-b border-brand-line bg-background/98 shadow-xl backdrop-blur-sm dark:border-slate-800 dark:bg-slate-950/98 lg:hidden transition-colors">
